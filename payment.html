@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب | مكتبة الجامعة</title>
+    <link rel="stylesheet" href="payment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
+            <h1>مكتبة الجامعة</h1>
+        </div><ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="categories.html">المنتجات</a></li>
+    <li><a href="cart.html">سلة المشتريات</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+    </nav>
+
+    <div class="payment-container">
+        <div class="order-summary">
+            <h2>📋 ملخص الطلب</h2>
+            <div class="order-number">
+                <span>رقم الطلب:</span>
+                <strong id="orderNumber">#0000</strong>
+            </div>
+            
+            <div class="order-items" id="orderItems">
+                <!-- المنتجات -->
+            </div>
+            
+            <div class="order-total">
+                <span>المجموع الكلي:</span>
+                <strong id="orderTotal">0 دولار</strong>
+            </div>
+        </div>
+
+        <div class="payment-section" id="paymentSection">
+            <!-- محتوى الدفع يظهر هنا -->
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
+    </footer>
+
+    <script>
+        // جلب البيانات
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const paymentMethod = localStorage.getItem('paymentMethod');
+        
+        // إنشاء رقم طلب
+        let orderNumber = parseInt(localStorage.getItem('lastOrderNumber') || '0') + 1;
+        localStorage.setItem('lastOrderNumber', orderNumber);
+        
+        // عرض رقم الطلب
+        document.getElementById('orderNumber').textContent = '#' + orderNumber.toString().padStart(4, '0');
+
+        // عرض المنتجات
+        const orderItemsDiv = document.getElementById('orderItems');
+        let total = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'order-item';
+            itemDiv.innerHTML = `
+                <span>${item.icon} ${item.name} × ${item.quantity}</span>
+                <span>${itemTotal} دولار</span>
+            `;
+            orderItemsDiv.appendChild(itemDiv);
+        });
+
+        document.getElementById('orderTotal').textContent = total + ' دولار';
+
+        // عرض قسم الدفع حسب الطريقة
+        const paymentSection = document.getElementById('paymentSection');
+
+        if (paymentMethod === 'cash') {
+            // الدفع عند الاستلام
+            paymentSection.innerHTML = `
+                <h2> الدفع عند الاستلام</h2>
+                
+                <div class="screenshot-notice">
+                  <p></p>
+                    <p>📦قم بارسال الطلب و سيتم التواصل معك لتأكيد الطلب </p>
+                    <p>💰 الدفع عند استلام الطلب</p>
+                </div>
+
+                <button class="whatsapp-btn" onclick="sendToWhatsApp('cash')">
+                    📱 إرسال الطلب عبر واتساب
+                </button>
+                <a href="categories.html" class="continue-btn">متابعة التسوق</a>
+            `;
+        } else if (paymentMethod === 'syriatel') {
+            // الدفع عبر شام كاش
+            paymentSection.innerHTML = `
+                <h2>💳 الدفع عبر شام كاش</h2>
+                <div class="screenshot-notice">
+                    <p>📱 امسح الباركود و أدخل الرقم للدفع</p>
+                    <p>💰 المبلغ المطلوب: <strong>${total} دولار</strong></p>
+                </div>
+
+                <div class="qr-code">
+                    <img src="images/syriatel-qr.jpg" alt="باركود شام كاش" id="qrImage">
+                    <p class="qr-note">  او انسخ الرابط وضعه بتطبيق شام كاش: </p>
+                     <p class="qr-note">3b1aab6a000cac773ebe479c758e18cf</p>
+                </div>
+
+                <div class="screenshot-notice">
+                    <h3> بعد الدفع:</h3>
+                    <p>1️- خذ لقطة شاشة لإيصال الدفع من شام كاش</p>
+                    <p>2- اضغط على زر "إرسال الطلب عبر واتساب"</p>
+                    
+                </div>
+
+                <button class="whatsapp-btn" onclick="sendToWhatsApp('syriatel')">
+                    📱 إرسال الطلب عبر واتساب
+                </button>
+                <a href="categories.html" class="continue-btn">متابعة التسوق</a>
+            `;
+        }
+
+        function sendToWhatsApp(method) {
+            // تجهيز رسالة الطلب
+            let message = '🛒 *طلب جديد من مكتبة الجامعة*\n\n';
+            message += `📌 رقم الطلب: #${orderNumber.toString().padStart(4, '0')}\n\n`;
+            
+            message += '*المنتجات:*\n';
+            cart.forEach(item => {
+                message += `${item.icon} ${item.name}\n`;
+                message += `   الكمية: ${item.quantity}\n`;
+                message += `   السعر: ${item.price * item.quantity} دولار\n\n`;
+            });
+
+            message += `💰 *المجموع الكلي: ${total} دولار*\n\n`;
+            
+            if (method === 'cash') {
+                message += '💵 *طريقة الدفع:* الدفع عند الاستلام\n\n';
+            } else {
+                message += '💳 *طريقة الدفع:* شام كاش (تم الدفع)\n\n';
+                message += '📸 سأرسل إيصال الدفع الآن...\n\n';
+            }
+
+           
+
+            // رقم الواتساب (حط رقمك هنا)
+            const phoneNumber = '963957346878'; // مثال: رقم سوري
+            
+            // إنشاء رابط واتساب
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // فتح الواتساب
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>

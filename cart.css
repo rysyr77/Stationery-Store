@@ -1,0 +1,318 @@
+/* إعدادات الألوان */
+:root {
+    --primary-color: #7d1c24;
+    --secondary-color: #d49a3d;
+    --bg-color: #fcfcfc;
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* القائمة العلوية */
+.navbar {
+    background-color: var(--white);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 4px solid var(--secondary-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 60px;
+}
+
+.logo h1 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--secondary-color);
+}
+
+/* محتوى السلة */
+.cart-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.page-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* السلة الفاضية */
+.empty-cart {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.empty-cart p {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+.continue-shopping {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.continue-shopping:hover {
+    background-color: #d49a3d;;
+}
+
+/* عناصر السلة */
+.cart-items {
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.item-icon {
+    font-size: 3rem;
+    min-width: 80px;
+    height: 80px;
+    text-align: center;
+}
+
+/* صورة المنتج في السلة */
+.item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    min-width: 80px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.item-price {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* أزرار الكمية */
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-quantity button {
+    width: 35px;
+    height: 35px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.item-quantity button:hover {
+    background-color: #d49a3d;;
+}
+
+.item-quantity span {
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* المجموع وزر الحذف */
+.item-total {
+    text-align: right;
+    min-width: 120px;
+}
+
+.item-total p {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.remove-btn {
+    background-color: #7d1c24;
+    color: var(--white);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background-color:#d49a3d;
+}
+
+/* ملخص السلة */
+.cart-summary {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--bg-color);
+}
+
+.total-price {
+    color: var(--secondary-color);
+}
+
+/* طرق الدفع */
+.payment-methods {
+    margin-bottom: 20px;
+}
+
+.payment-methods h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.payment-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+
+.cash-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.cash-btn:hover {
+    background-color: #d49a3d;;
+    transform: scale(1.02);
+}
+
+.syriatel-btn {
+    background-color: #7d1c24;;;
+    color: var(--white);
+}
+
+.syriatel-btn:hover {
+    background-color:#d49a3d;
+    transform: scale(1.02);
+}
+
+/* زر إفراغ السلة */
+.clear-cart-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #7d1c24;
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clear-cart-btn:hover {
+    background-color:#d49a3d;
+}
+
+/* التذييل */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .item-details, .item-quantity, .item-total {
+        width: 100%;
+    }
+}

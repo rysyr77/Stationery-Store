@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات | مكتبة الجامعة</title>
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
+            <h1>مكتبة الجامعة</h1>
+        </div>
+       <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="categories.html">المنتجات</a></li>
+    <li><a href="cart.html">سلة المشتريات</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+    </nav>
+
+    <div class="cart-container">
+        <h2 class="page-title">سلة المشتريات</h2>
+        
+        <div id="cartItems" class="cart-items">
+            <!-- المنتجات بتظهر هنا -->
+        </div>
+
+        <div id="emptyCart" class="empty-cart" style="display: none;">
+            <p>🛒 السلة فاضية!</p>
+            <a href="categories.html" class="continue-shopping">تابع التسوق</a>
+        </div>
+
+        <div id="cartSummary" class="cart-summary" style="display: none;">
+            <div class="summary-row">
+                <span>المجموع الكلي:</span>
+                <span class="total-price" id="totalPrice">0 دولار</span>
+            </div>
+            
+            <div class="payment-methods">
+                <h3>اختر طريقة الدفع:</h3>
+                <button class="payment-btn cash-btn" onclick="proceedToPayment('cash')">
+                    💵 الدفع عند الاستلام
+                </button>
+                <button class="payment-btn syriatel-btn" onclick="proceedToPayment('syriatel')">
+                    💳 الدفع الآن (شام كاش)
+                </button>
+            </div>
+
+            <button class="clear-cart-btn" onclick="clearCart()">
+                🗑️ إفراغ السلة
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
+    </footer>
+
+    <script>
+        // جلب السلة من التخزين
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function displayCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const emptyCartDiv = document.getElementById('emptyCart');
+            const cartSummaryDiv = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                emptyCartDiv.style.display = 'block';
+                cartSummaryDiv.style.display = 'none';
+                cartItemsDiv.innerHTML = '';
+                return;
+            }
+
+            emptyCartDiv.style.display = 'none';
+            cartSummaryDiv.style.display = 'block';
+
+            // عرض المنتجات
+            cartItemsDiv.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const itemCard = document.createElement('div');
+                itemCard.className = 'cart-item';
+                itemCard.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="item-image">
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p class="item-price">${item.price} دولار</p>
+                    </div>
+                    <div class="item-quantity">
+                        <button onclick="decreaseQuantity(${index})">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="increaseQuantity(${index})">+</button>
+                    </div>
+                    <div class="item-total">
+                        <p>${itemTotal} دولار</p>
+                        <button class="remove-btn" onclick="removeItem(${index})">×</button>
+                    </div>
+                `;
+                cartItemsDiv.appendChild(itemCard);
+            });
+
+            // عرض المجموع
+            document.getElementById('totalPrice').textContent = total + ' دولار';
+        }
+
+        function increaseQuantity(index) {
+            cart[index].quantity += 1;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCart();
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function clearCart() {
+          
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCart();
+            }
+        
+
+        function proceedToPayment(method) {
+            // حفظ طريقة الدفع
+            localStorage.setItem('paymentMethod', method);
+            
+            // الانتقال لصفحة الدفع
+            window.location.href = 'payment.html';
+        }
+
+        // عرض السلة عند تحميل الصفحة
+        displayCart();
+    </script>
+
+</body>
+</html>

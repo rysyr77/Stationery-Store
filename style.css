@@ -28,7 +28,7 @@ body {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-bottom: 4px solid var(--primary-color); /* خط عنابي أسفل القائمة */
+    border-bottom: 4px solid var(--secondary-color); /* خط عنابي أسفل القائمة */
 }
 
 .logo {
@@ -66,20 +66,20 @@ body {
 /* 2. تصميم الواجهة الرئيسية */
 .hero {
     height: 80vh; /* تغطي معظم الشاشة */
-    background: linear-gradient(rgba(125, 28, 36, 0.9), rgba(125, 28, 36, 0.7)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+background: #f5f0e8 !important;
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: var(--white);
+    color: var(--text-color);
 }
 
 .hero h2 {
     font-size: 3rem;
     margin-bottom: 10px;
-    color: var(--secondary-color); /* العنوان بالذهبي */
+    color: var(--primary-color); /* العنوان بالذهبي */
 }
 
 .hero p {
@@ -87,27 +87,33 @@ body {
     margin-bottom: 20px;
     max-width: 600px;
 }
-
 .btn-primary {
     padding: 12px 30px;
-    background-color: var(--secondary-color);
-    color: var(--white);
-    border: none;
+    background-color: var(--primary-color); /* عنابي */
+    color: var(--white); /* النص ذهبي */
+    
     font-size: 1.1rem;
     cursor: pointer;
     border-radius: 5px;
-    transition: 0.3s;
+    transition: all 0.3s;
+    font-weight: bold;
 }
 
 .btn-primary:hover {
-    background-color: #b88630; /* ذهبي غامق قليلاً عند الضغط */
-}
-
-/* 3. التذييل */
+    background-color: var(--secondary-color); /* يصير ذهبي */
+    color: var(--white); /* النص يصير أبيض */
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(212, 154, 61, 0.4);
+}/* 3. التذييل */
 footer {
     background-color: var(--primary-color);
     color: var(--white);
     text-align: center;
     padding: 20px;
-    margin-top: 50px;
+    margin-top: 10px;
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
 }
+  }

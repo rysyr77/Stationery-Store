@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التصنيفات | مكتبة الجامعة</title>
+    <link rel="stylesheet" href="categories.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
+            <h1>مكتبة الجامعة</h1>
+        </div>
+       <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="categories.html">المنتجات</a></li>
+    <li><a href="cart.html">سلة المشتريات</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+    </nav>
+
+    <div class="categories-container">
+        <h2 class="page-title">اختر التصنيف</h2>
+        
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">✏️</div>
+                <h3>الأقلام</h3>
+               
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📓</div>
+                <h3>الدفاتر</h3>
+              
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📐</div>
+                <h3>أدوات هندسية</h3>
+                
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>الكتب</h3>
+               
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>أدوات الرسم</h3>
+              
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📎</div>
+                <h3>إكسسوارات</h3>
+            
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
+    </footer>
+
+    <script>
+        // لما نضغط على أي تصنيف
+        document.querySelectorAll('.category-card').forEach((card, index) => {
+            card.addEventListener('click', function() {
+                const categories = ['pens', 'notebooks', 'engineering', 'books', 'art', 'accessories'];
+                window.location.href = `products.html?category=${categories[index]}`;
+            });
+        });
+    </script>
+
+</body>
+</html>

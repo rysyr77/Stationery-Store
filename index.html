@@ -16,24 +16,48 @@
         </div>
         <ul class="nav-links">
             <li><a href="#" class="active">الرئيسية</a></li>
-            <li><a href="#">المنتجات</a></li>
-            <li><a href="#">سلة المشتريات</a></li>
-            <li><a href="#">تواصل معنا</a></li>
+            <li><a href="cart.html" class="nav-link" id="cart-link">سلة المشتريات</a></li>
+            <li><a href="contact.html" id="contact-link">تواصل معنا</a></li>
         </ul>
     </nav>
 
     <header class="hero">
         <div class="hero-content">
-            <h2>مرحباً بك في عالم المعرفة</h2>
-            <p>كل ما يحتاجه الطالب الجامعي من قرطاسية، كتب، وأدوات هندسية في مكان واحد.</p>
-            <button class="btn-primary">تصفح المنتجات</button>
+            <h2>مرحباً بك في مكتبة الجامعة للقرطاسية</h2>
+            <br><br>
+            <p>كل ما يحتاجه الطالب  من قرطاسية والطباعة وأدوات هندسية وغيرها في مكان واحد.</p>
+            <br><br>
+            <a href="categories.html" class="btn-primary" id="browse-btn">تصفح المنتجات</a>
+            <br><br><br><br>
+            <a href="printing.html" class="btn-primary" id="printing-btn">خدمة الطباعة</a>
         </div>
     </header>
 
     <footer>
-        <p>جميع الحقوق محفوظة © 2024 - مشروع مكتبة الجامعة</p>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> المطورين :احمد القيم و  محمود العبدالله</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // تأثير التلاشي لجميع الروابط
+        const allLinks = document.querySelectorAll('#cart-link, #contact-link, #browse-btn, #printing-btn');
+        
+        allLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 300);
+            });
+        });
+    </script>
+
+    <style>
+        body.fade-out {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+
 </body>
 </html>

@@ -9,79 +9,88 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">
-            <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
-            <h1>مكتبة الجامعة</h1>
-        </div>
-        <ul class="nav-links"><ul class="nav-links">
-    <li><a href="index.html">الرئيسية</a></li>
-    <li><a href="categories.html">المنتجات</a></li>
-    <li><a href="cart.html">سلة المشتريات</a></li>
-    <li><a href="contact.html">تواصل معنا</a></li>
-</ul>
-        </ul>
-    </nav>
-
-    <div class="printing-container">
-        <h2 class="page-title">🖨️ خدمات الطباعة</h2>
-        <div class="order-section">
-            <h3>📋 كيفية الطلب</h3>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <p>اضغط على زر "إرسال طلب طباعة"</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <p>سيفتح واتساب مع رسالة جاهزة تحتوي على رقم طلبك</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <p>أرسل الملفات التي تريد طباعتها</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <p>سنتواصل معك لتأكيد التفاصيل والسعر</p>
-                </div>
-            </div>
-            <button class="order-btn" onclick="sendPrintingRequest()">
-                📱 إرسال طلب طباعة عبر واتساب
-            </button>
-        </div>
+<nav class="navbar">
+    <div class="logo">
+        <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
+        <h1>مكتبة الجامعة</h1>
     </div>
-
-    <footer>
-        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
-    </footer>
-
-    <script>
-        // إنشاء رقم طلب طباعة
-        let printOrderNumber = parseInt(localStorage.getItem('lastPrintOrderNumber') || '0') + 1;
-        localStorage.setItem('lastPrintOrderNumber', printOrderNumber);
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
         
-        // عرض رقم الطلب
-        document.getElementById('printOrderNumber').textContent = '#' + printOrderNumber.toString().padStart(4, '0');
+        <li><a href="cart.html">سلة المشتريات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+</nav>
 
-        function sendPrintingRequest() {
-            // تجهيز رسالة الطلب
-            let message = '🖨️ *طلب طباعة من مكتبة الجامعة*\n\n';
-            message += `📌 رقم الطلب: #${printOrderNumber.toString().padStart(4, '0')}\n\n`;
-            message += '✅ لدي ملفات أود طباعتها\n';
-            message += '📎 سأرسل الملفات الآن...\n\n';
-            message += '⏰ يرجى إعلامي بالوقت والسعر المتوقع\n\n';
-            message += 'شكراً لكم 🙏';
+<div class="printing-container">
+    <h2 class="page-title">🖨️ خدمات الطباعة</h2>
 
-            // رقم الواتساب
-            const phoneNumber = '963957346878'; // حط رقمك هنا
-            
-            // إنشاء رابط واتساب
-            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-            
-            // فتح الواتساب
-            window.open(whatsappURL, '_blank');
-        }
-    </script>
+    <div class="order-section">
+        <h3>📋 كيفية الطلب</h3>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <p>اضغط على زر "إرسال طلب طباعة"</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p>سيفتح واتساب مع رسالة جاهزة تحتوي على رقم طلبك</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p>أرسل الملفات التي تريد طباعتها</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <p>سنتواصل معك لتأكيد التفاصيل والسعر</p>
+            </div>
+        </div>
+
+        <button class="order-btn" onclick="sendPrintingRequest()">
+            📱 إرسال طلب طباعة عبر واتساب
+        </button>
+    </div>
+</div>
+
+<footer>
+    <p>
+        جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة<br>
+        تصميم وتطوير : احمد القيّم و محمود العبدالله
+    </p>
+</footer>
+
+<script>
+function sendPrintingRequest() {
+
+    // جلب آخر رقم طلب محفوظ
+    let lastOrder = parseInt(localStorage.getItem('lastPrintOrderNumber') || '0');
+
+    // زيادة الرقم فقط عند الإرسال
+    let newOrderNumber = lastOrder + 1;
+
+    // حفظ الرقم الجديد
+    localStorage.setItem('lastPrintOrderNumber', newOrderNumber);
+
+    // تنسيق الرقم
+    let formattedOrder = newOrderNumber.toString().padStart(4, '0');
+
+    // رسالة واتساب
+    let message = '🖨️ *طلب طباعة من مكتبة الجامعة*\n\n';
+    message += `📌 رقم الطلب: #${formattedOrder}\n\n`;
+    message += '✅ لدي ملفات أود طباعتها\n';
+    message += '📎 سأرسل الملفات الآن...\n\n';
+    message += '⏰ يرجى إعلامي بالوقت والسعر المتوقع\n\n';
+    message += 'شكراً لكم ';
+
+    // رقم الواتساب
+    const phoneNumber = '963957346878';
+
+    // فتح واتساب
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, '_blank');
+}
+</script>
 
 </body>
 </html>

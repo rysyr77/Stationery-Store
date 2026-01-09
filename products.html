@@ -34,59 +34,59 @@
     </div>
 
     <footer>
-        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
+         <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله</p>
     </footer>
 
     <script>
         // قاعدة بيانات المنتجات
         const productsData = {
             pens: [
-                { name: 'قلم حبر أزرق', price: 2.5, image: 'images/products/pen-blue.jpg' },
-                { name: 'قلم حبر أسود', price: 2.5, image: 'images/products/pen-black.jpg' },
-                { name: 'قلم رصاص HB', price: 1.5, image: 'images/products/pencil-hb.jpg' },
-                { name: 'قلم رصاص 2B', price: 1.5, image: 'images/products/pencil-2b.jpg' },
-                { name: 'قلم تحديد أصفر', price: 3.0, image: 'images/products/marker-yellow.jpg' },
-                { name: 'قلم تحديد أخضر', price: 3.0, image: 'images/products/marker-green.jpg' }
+                { name: 'قلم اورينت', price: 0.12, image: 'images/products/pen-blue.jpg' },
+                { name: 'قلم مونتيكس', price: 0.23, image: 'images/products/pen-black.jpg' },
+                { name: 'قلم رصاص', price: 0.12, image: 'images/products/pencil-hb.jpg' },
+                { name: 'قلم تأشير', price: 0.23, image: 'images/products/pencil-2b.jpg' },
+                { name: 'قلم شوكات 0.7 معدن', price: 0.55, image: 'images/products/pencil2-2b.jpg' },
+                { name: 'قلم شوكات 2مم بلاستك', price: 0.44, image: 'images/products/marker-green.jpg' }
             ],
             notebooks: [
-                { name: 'دفتر 100 ورقة', price: 8.0, image: 'images/products/notebook-100.jpg' },
-                { name: 'دفتر 200 ورقة', price: 12.0, image: 'images/products/notebook-200.jpg' },
-                { name: 'دفتر سلك كبير', price: 15.0, image: 'images/products/notebook-spiral-large.jpg' },
-                { name: 'دفتر سلك صغير', price: 10.0, image: 'images/products/notebook-spiral-small.jpg' },
-                { name: 'دفتر ملاحظات', price: 5.0, image: 'images/products/notebook-notes.jpg' },
-                { name: 'دفتر رسم A4', price: 18.0, image: 'images/products/notebook-drawing.jpg' }
+                { name: 'دفتر 5قسم بلاستك ك', price: 1.5, image: 'images/products/notebook-100.jpg' },
+                { name: 'دفتر 5قسم بلاستك ص', price: 1.2, image: 'images/products/notebook-200.jpg' },
+                { name: 'دفتر 3قسم بلاستك ك', price: 1.2, image: 'images/products/notebook-spiral-large.jpg' },
+                { name: 'دفتر 3قسم ص', price: 0.9, image: 'images/products/notebook-spiral-small.jpg' },
+                { name: 'دفتر جلد اسود', price: 1.2, image: 'images/products/notebook-notes.jpg' },
+                { name: 'دفتر بناتي', price: 2.5, image: 'images/products/notebook-drawing.jpg' }
             ],
             engineering: [
-                { name: 'مسطرة 30 سم', price: 3.0, image: 'images/products/ruler-30.jpg' },
-                { name: 'مسطرة 50 سم', price: 5.0, image: 'images/products/ruler-50.jpg' },
-                { name: 'فرجار هندسي', price: 10.0, image: 'images/products/compass.jpg' },
-                { name: 'منقلة', price: 2.5, image: 'images/products/protractor.jpg' },
-                { name: 'مثلثات هندسية', price: 6.0, image: 'images/products/triangles.jpg' },
-                { name: 'طقم أدوات كامل', price: 25.0, image: 'images/products/engineering-set.jpg' }
+                { name: 'منقلة سودة ', price: 1.1, image: 'images/products/ruler-30.jpg' },
+                { name: 'مجموعة فرجار', price: 3.76, image: 'images/products/ruler-50.jpg' },
+                { name: 'الة حاسبة ثقيلة', price: 8, image: 'images/products/compass.jpg' },
+                { name: 'الة حاسبة خفيفة', price: 6, image: 'images/products/protractor.jpg' },
+                { name: 'مسطرة فرش', price: 0.5, image: 'images/products/triangles.jpg' },
+                { name: 'مشرط ص', price: 0.66, image: 'images/products/engineering-set.jpg' }
             ],
             books: [
-                { name: 'كتاب الرياضيات', price: 30.0, image: 'images/products/book-math.jpg' },
-                { name: 'كتاب الفيزياء', price: 35.0, image: 'images/products/book-physics.jpg' },
-                { name: 'كتاب الكيمياء', price: 32.0, image: 'images/products/book-chemistry.jpg' },
-                { name: 'كتاب البرمجة', price: 40.0, image: 'images/products/book-programming.jpg' },
-                { name: 'كتاب الإحصاء', price: 28.0, image: 'images/products/book-statistics.jpg' },
-                { name: 'كتاب الإنجليزي', price: 25.0, image: 'images/products/book-english.jpg' }
+                { name: 'لاصق ورقي', price: 0.44, image: 'images/products/book-math.jpg' },
+                { name: 'لاصق رفيع', price: 0.2, image: 'images/products/book-physics.jpg' },
+                { name: 'مزيل', price: 0.33, image: 'images/products/book-chemistry.jpg' },
+                { name: 'شوكات 0.7', price: 0.2, image: 'images/products/book-programming.jpg' },
+                { name: 'صمغ لاصق', price: 0.3, image: 'images/products/book-statistics.jpg' },
+                { name: 'مقص صغير', price: 0.4, image: 'images/products/book-english.jpg' }
             ],
             art: [
-                { name: 'ألوان خشبية 12 لون', price: 15.0, image: 'images/products/colors-12.jpg' },
-                { name: 'ألوان خشبية 24 لون', price: 25.0, image: 'images/products/colors-24.jpg' },
-                { name: 'ألوان مائية', price: 20.0, image: 'images/products/watercolors.jpg' },
-                { name: 'فرش رسم', price: 12.0, image: 'images/products/brushes.jpg' },
-                { name: 'لوحة رسم', price: 30.0, image: 'images/products/canvas.jpg' },
-                { name: 'أقلام تلوين فلوماستر', price: 18.0, image: 'images/products/markers.jpg' }
+                { name: 'ألوان خشبية 12 لون', price:1, image: 'images/products/colors-12.jpg' },
+                { name: 'مجموعة فراشي ', price: 1.1, image: 'images/products/colors-24.jpg' },
+                { name: 'ألوان اكرلك', price: 3.3, image: 'images/products/watercolors.jpg' },
+                { name: 'الوان ماركر مجموعة', price: 1.9, image: 'images/products/brushes.jpg' },
+                { name: 'الوان ماركر مفرد', price: 0.3, image: 'images/products/canvas.jpg' },
+                { name: 'قلم صيدلي', price: 0.33, image: 'images/products/markers.jpg' }
             ],
             accessories: [
-                { name: 'مقلمة قماش', price: 12.0, image: 'images/products/pencil-case-fabric.jpg' },
-                { name: 'مقلمة بلاستيك', price: 8.0, image: 'images/products/pencil-case-plastic.jpg' },
-                { name: 'ممحاة بيضاء', price: 1.0, image: 'images/products/eraser.jpg' },
-                { name: 'برّاية معدنية', price: 2.0, image: 'images/products/sharpener.jpg' },
-                { name: 'شريط لاصق', price: 2.5, image: 'images/products/tape.jpg' },
-                { name: 'مشابك ورق ملونة', price: 3.0, image: 'images/products/clips.jpg' }
+                { name: 'ورق ملاحظات', price: 0.41, image: 'images/products/pencil-case-fabric.jpg' },
+                { name: 'لمبدير دراسة', price: 3, image: 'images/products/pencil-case-plastic.jpg' },
+                { name: 'فاصل كتاب', price: 0.3, image: 'images/products/eraser.jpg' },
+                { name: 'حقيبة خصر ', price: 5, image: 'images/products/sharpener.jpg' },
+                { name: 'حافظة كوب', price: 3.3, image: 'images/products/tape.jpg' },
+                { name: 'مسدس سيليكون', price: 4, image: 'images/products/clips.jpg' }
             ]
         };
 
@@ -95,7 +95,7 @@
             pens: 'الأقلام',
             notebooks: 'الدفاتر',
             engineering: 'الأدوات الهندسية',
-            books: 'الكتب',
+            books: 'ادوات فنية',
             art: 'أدوات الرسم',
             accessories: 'الإكسسوارات'
         };

@@ -27,7 +27,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.228);
     border-bottom: 4px solid var(--secondary-color); /* خط عنابي أسفل القائمة */
 }
 
@@ -54,7 +54,7 @@ body {
 
 .nav-links a {
     text-decoration: none;
-    color: var(--text-color);
+    color: var(--primary-color);
     font-weight: bold;
     transition: 0.3s;
 }
@@ -81,17 +81,26 @@ background: #f5f0e8 !important;
     margin-bottom: 10px;
     color: var(--primary-color); /* العنوان بالذهبي */
 }
-
 .hero p {
     font-size: 1.2rem;
     margin-bottom: 20px;
     max-width: 600px;
-}
-.btn-primary {
+    margin-right: auto;  /* هذه تسبب التمركز */
+    margin-left: auto;   /* وهذه أيضاً */
+    
+    /* أو اختصاراً: */
+    /* margin: 0 auto 20px auto; */
+    
+    /* تأكد من أن النص يبدو ممتازاً */
+    line-height: 1.6;
+    text-align: center;  /* إذا كنت تريد النص في المنتصف */
+
+}.btn-primary {
     padding: 12px 30px;
     background-color: var(--primary-color); /* عنابي */
     color: var(--white); /* النص ذهبي */
-    
+    border: none; /* تأكد من عدم وجود حدود */
+    text-decoration: none; /* ← هذه تزيل الخط تحت النص */
     font-size: 1.1rem;
     cursor: pointer;
     border-radius: 5px;
@@ -105,6 +114,7 @@ background: #f5f0e8 !important;
     border-color: var(--secondary-color);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(212, 154, 61, 0.4);
+    text-decoration: none; /* ← هذه تحافظ على عدم وجود خط عند التمرير */
 }/* 3. التذييل */
 footer {
     background-color: var(--primary-color);
@@ -112,8 +122,10 @@ footer {
     text-align: center;
     padding: 20px;
     margin-top: 10px;
+}
 body.fade-out {
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
 }
-  }
+
+  

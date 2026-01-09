@@ -13,12 +13,13 @@
         <div class="logo">
             <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
             <h1>مكتبة الجامعة</h1>
-        </div><ul class="nav-links">
-    <li><a href="index.html">الرئيسية</a></li>
-    <li><a href="categories.html">المنتجات</a></li>
-    <li><a href="cart.html">سلة المشتريات</a></li>
-    <li><a href="contact.html">تواصل معنا</a></li>
-</ul>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="categories.html">المنتجات</a></li>
+            <li><a href="cart.html">سلة المشتريات</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
     </nav>
 
     <div class="payment-container">
@@ -45,7 +46,7 @@
     </div>
 
     <footer>
-        <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة</p>
+          <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله</p>
     </footer>
 
     <script>
@@ -53,12 +54,11 @@
         const cart = JSON.parse(localStorage.getItem('cart')) || [];
         const paymentMethod = localStorage.getItem('paymentMethod');
         
-        // إنشاء رقم طلب
-        let orderNumber = parseInt(localStorage.getItem('lastOrderNumber') || '0') + 1;
-        localStorage.setItem('lastOrderNumber', orderNumber);
+        // رقم الطلب الحالي (للعرض فقط)
+        let currentOrderNumber = parseInt(localStorage.getItem('lastOrderNumber') || '0') + 1;
         
         // عرض رقم الطلب
-        document.getElementById('orderNumber').textContent = '#' + orderNumber.toString().padStart(4, '0');
+        document.getElementById('orderNumber').textContent = '#' + currentOrderNumber.toString().padStart(4, '0');
 
         // عرض المنتجات
         const orderItemsDiv = document.getElementById('orderItems');
@@ -71,7 +71,7 @@
             const itemDiv = document.createElement('div');
             itemDiv.className = 'order-item';
             itemDiv.innerHTML = `
-                <span>${item.icon} ${item.name} × ${item.quantity}</span>
+                <span>${item.name} × ${item.quantity}</span>
                 <span>${itemTotal} دولار</span>
             `;
             orderItemsDiv.appendChild(itemDiv);
@@ -128,9 +128,12 @@
         }
 
         function sendToWhatsApp(method) {
+            // هون بس لما يضغط إرسال، يحفظ الرقم
+            localStorage.setItem('lastOrderNumber', currentOrderNumber);
+            
             // تجهيز رسالة الطلب
             let message = '🛒 *طلب جديد من مكتبة الجامعة*\n\n';
-            message += `📌 رقم الطلب: #${orderNumber.toString().padStart(4, '0')}\n\n`;
+            message += `📌 رقم الطلب: #${currentOrderNumber.toString().padStart(4, '0')}\n\n`;
             
             message += '*المنتجات:*\n';
             cart.forEach(item => {
@@ -148,10 +151,8 @@
                 message += '📸 سأرسل إيصال الدفع الآن...\n\n';
             }
 
-           
-
-            // رقم الواتساب (حط رقمك هنا)
-            const phoneNumber = '963957346878'; // مثال: رقم سوري
+            // رقم الواتساب
+            const phoneNumber = '963957346878';
             
             // إنشاء رابط واتساب
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

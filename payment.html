@@ -46,7 +46,7 @@
     </div>
 
     <footer>
-          <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله</p>
+          <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله الجمعة</p>
     </footer>
 
     <script>
@@ -54,11 +54,19 @@
         const cart = JSON.parse(localStorage.getItem('cart')) || [];
         const paymentMethod = localStorage.getItem('paymentMethod');
         
-        // رقم الطلب الحالي (للعرض فقط)
-        let currentOrderNumber = parseInt(localStorage.getItem('lastOrderNumber') || '0') + 1;
+        // دالة توليد رقم الطلب
+        function generateOrderNumber() {
+            const now = new Date();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const random = Math.floor(Math.random() * 99).toString().padStart(2, '0');
+            return `${minutes}${random}`;
+        }
+        
+        // رقم الطلب الحالي
+        let currentOrderNumber = generateOrderNumber();
         
         // عرض رقم الطلب
-        document.getElementById('orderNumber').textContent = '#' + currentOrderNumber.toString().padStart(4, '0');
+        document.getElementById('orderNumber').textContent = '#' + currentOrderNumber;
 
         // عرض المنتجات
         const orderItemsDiv = document.getElementById('orderItems');
@@ -128,16 +136,13 @@
         }
 
         function sendToWhatsApp(method) {
-            // هون بس لما يضغط إرسال، يحفظ الرقم
-            localStorage.setItem('lastOrderNumber', currentOrderNumber);
-            
             // تجهيز رسالة الطلب
             let message = '🛒 *طلب جديد من مكتبة الجامعة*\n\n';
-            message += `📌 رقم الطلب: #${currentOrderNumber.toString().padStart(4, '0')}\n\n`;
+            message += `📌 رقم الطلب: #${currentOrderNumber}\n\n`;
             
             message += '*المنتجات:*\n';
             cart.forEach(item => {
-                message += `${item.icon} ${item.name}\n`;
+                message += `${item.name}\n`;
                 message += `   الكمية: ${item.quantity}\n`;
                 message += `   السعر: ${item.price * item.quantity} دولار\n\n`;
             });

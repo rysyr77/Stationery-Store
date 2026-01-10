@@ -8,7 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
 <nav class="navbar">
     <div class="logo">
         <img src="images/logo.jpg" alt="شعار مكتبة الجامعة">
@@ -21,13 +20,10 @@
         <li><a href="contact.html">تواصل معنا</a></li>
     </ul>
 </nav>
-
 <div class="printing-container">
     <h2 class="page-title">🖨️ خدمات الطباعة</h2>
-
     <div class="order-section">
         <h3>📋 كيفية الطلب</h3>
-
         <div class="steps">
             <div class="step">
                 <div class="step-number">1</div>
@@ -46,51 +42,44 @@
                 <p>سنتواصل معك لتأكيد التفاصيل والسعر</p>
             </div>
         </div>
-
         <button class="order-btn" onclick="sendPrintingRequest()">
             📱 إرسال طلب طباعة عبر واتساب
         </button>
     </div>
 </div>
-
 <footer>
     <p>
         جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة<br>
-        تصميم وتطوير : احمد القيّم و محمود العبدالله
+        تصميم وتطوير : احمد القيّم و محمود العبدالله الجمعة
     </p>
 </footer>
-
 <script>
+function generateOrderNumber() {
+    const now = new Date();
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const random = Math.floor(Math.random() * 99).toString().padStart(2, '0');
+    return `${minutes}${random}`;
+}
+
 function sendPrintingRequest() {
-
-    // جلب آخر رقم طلب محفوظ
-    let lastOrder = parseInt(localStorage.getItem('lastPrintOrderNumber') || '0');
-
-    // زيادة الرقم فقط عند الإرسال
-    let newOrderNumber = lastOrder + 1;
-
-    // حفظ الرقم الجديد
-    localStorage.setItem('lastPrintOrderNumber', newOrderNumber);
-
-    // تنسيق الرقم
-    let formattedOrder = newOrderNumber.toString().padStart(4, '0');
-
+    // توليد رقم طلب جديد
+    let orderNumber = generateOrderNumber();
+    
     // رسالة واتساب
     let message = '🖨️ *طلب طباعة من مكتبة الجامعة*\n\n';
-    message += `📌 رقم الطلب: #${formattedOrder}\n\n`;
+    message += `📌 رقم الطلب: #${orderNumber}\n\n`;
     message += '✅ لدي ملفات أود طباعتها\n';
     message += '📎 سأرسل الملفات الآن...\n\n';
     message += '⏰ يرجى إعلامي بالوقت والسعر المتوقع\n\n';
     message += 'شكراً لكم ';
-
+    
     // رقم الواتساب
     const phoneNumber = '963957346878';
-
+    
     // فتح واتساب
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappURL, '_blank');
 }
 </script>
-
 </body>
 </html>

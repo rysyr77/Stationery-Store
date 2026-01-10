@@ -57,7 +57,7 @@
     </div>
 
     <footer>
-           <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله</p>
+           <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br>  تصميم وتطوير :احمد القيّم و  محمود العبدالله الجمعة</p>
     </footer>
 
     <script>
@@ -84,7 +84,8 @@
             let total = 0;
 
             cart.forEach((item, index) => {
-                const itemTotal = item.price * item.quantity;
+               const itemTotal = Number((item.price * item.quantity).toFixed(2));
+
                 total += itemTotal;
 
                 const itemCard = document.createElement('div');
@@ -93,7 +94,8 @@
                     <img src="${item.image}" alt="${item.name}" class="item-image">
                     <div class="item-details">
                         <h3>${item.name}</h3>
-                        <p class="item-price">${item.price} دولار</p>
+<p class="item-price">${item.price.toFixed(2)} دولار</p>
+
                     </div>
                     <div class="item-quantity">
                         <button onclick="decreaseQuantity(${index})">-</button>
@@ -109,7 +111,9 @@
             });
 
             // عرض المجموع
-            document.getElementById('totalPrice').textContent = total + ' دولار';
+          total = Number(total.toFixed(2));
+document.getElementById('totalPrice').textContent = total.toFixed(2) + ' دولار';
+
         }
 
         function increaseQuantity(index) {

@@ -253,15 +253,14 @@ footer {
     margin-top: 130px;
 }
 
-
-/* للشاشات الصغيرة */
+/* استجابة للشاشات الصغيرة */
 @media (max-width: 768px) {
-    .payment-container {
-        grid-template-columns: 1fr;
+    .page-header h1 {
+        font-size: 2rem;
     }
 
-    .qr-code img {
-        width: 250px;
-        height: 250px;
+    .contact-card {
+        padding: 25px;
     }
+
 }

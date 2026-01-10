@@ -34,7 +34,7 @@
     </div>
 
     <footer>
-         <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله</p>
+         <p>جميع الحقوق محفوظة © 2026 - مشروع مكتبة الجامعة <br> تصميم وتطوير :احمد القيّم و  محمود العبدالله الجمعة</p>
     </footer>
 
     <script>
@@ -86,7 +86,7 @@
                 { name: 'فاصل كتاب', price: 0.3, image: 'images/products/eraser.jpg' },
                 { name: 'حقيبة خصر ', price: 5, image: 'images/products/sharpener.jpg' },
                 { name: 'حافظة كوب', price: 3.3, image: 'images/products/tape.jpg' },
-                { name: 'مسدس سيليكون', price: 4, image: 'images/products/clips.jpg' }
+                { name: 'مسدس سيليكون', price: 2.2, image: 'images/products/clips.jpg' }
             ]
         };
 
@@ -118,7 +118,7 @@
                     <img src="${product.image}" alt="${product.name}" class="product-image">
                     <h3 class="product-name">${product.name}</h3>
                     <p class="product-price">${product.price} دولار</p>
-                    <button class="add-btn" onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">إضافة للسلة</button>
+                    <button class="add-btn" onclick="addToCart('${product.name}', ${product.price}, '${product.image}', this)">إضافة للسلة</button>
                 `;
                 grid.appendChild(card);
             });
@@ -127,7 +127,7 @@
         }
 
         // وظيفة إضافة للسلة
-        function addToCart(name, price, image) {
+        function addToCart(name, price, image, buttonElement) {
             // جلب السلة من التخزين
             let cart = JSON.parse(localStorage.getItem('cart')) || [];
             
@@ -143,8 +143,17 @@
             // حفظ السلة
             localStorage.setItem('cart', JSON.stringify(cart));
             
-            // الانتقال للسلة
-            window.location.href = 'cart.html';
+            // تغيير الزر
+            buttonElement.textContent = ' تمت الإضافة للسلة';
+            buttonElement.style.backgroundColor = '#d49a3d';
+            buttonElement.disabled = true;
+            
+            // إرجاع الزر بعد ثانيتين
+            setTimeout(() => {
+                buttonElement.textContent = 'إضافة للسلة';
+                buttonElement.style.backgroundColor = '';
+                buttonElement.disabled = false;
+            }, 700);
         }
     </script>
 

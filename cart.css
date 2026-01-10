@@ -304,15 +304,13 @@ footer {
     padding: 20px;
     margin-top: 50px;
 }
-
-/* للشاشات الصغيرة */
+/* استجابة للشاشات الصغيرة */
 @media (max-width: 768px) {
-    .cart-item {
-        flex-direction: column;
-        text-align: center;
+    .page-header h1 {
+        font-size: 2rem;
     }
 
-    .item-details, .item-quantity, .item-total {
-        width: 100%;
+    .contact-card {
+        padding: 25px;
     }
 }

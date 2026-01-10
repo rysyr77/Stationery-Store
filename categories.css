@@ -54,7 +54,7 @@ body {
 
 .nav-links a {
     text-decoration: none;
-    color: var(--primary-color);
+    color: var(--text-color);
     font-weight: bold;
     transition: 0.3s;
 }
@@ -125,4 +125,14 @@ footer {
     text-align: center;
     padding: 20px;
     margin-top: 50px;
+}
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2rem;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
 }
